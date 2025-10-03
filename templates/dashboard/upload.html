@@ -1,0 +1,45 @@
+{% extends "dashboard/base.html" %}
+{% block content %}
+<h2>Generate Certificates</h2>
+<p class="muted">Upload participants and configure event details. We'll auto-fix names and generate QR-verifiable certificates.</p>
+<form action="/generate" method="post" enctype="multipart/form-data">
+	<div class="row">
+		<div style="flex:1; min-width:240px;">
+			<label>Event name</label>
+			<input type="text" name="event_name" placeholder="My Event" required>
+		</div>
+		<div style="flex:1; min-width:200px;">
+			<label>Event date</label>
+			<input type="text" name="event_date" placeholder="2025-10-03">
+		</div>
+	</div>
+	<div class="row">
+		<div style="flex:1; min-width:240px;">
+			<label>Organizer</label>
+			<input type="text" name="organizer" placeholder="EventEye" required>
+		</div>
+		<div style="flex:1; min-width:280px;">
+			<label>Participants CSV (name,email,phone)</label>
+			<input type="file" name="csv_file" accept=".csv" required>
+		</div>
+	</div>
+	<div class="row" style="margin-top:14px;">
+		<button type="submit">Generate Certificates</button>
+	</div>
+	<p class="muted">Tip: Use UTF-8 CSV with headers: name,email,phone</p>
+</form>
+
+<div class="row" style="margin-top:22px;">
+	<div class="card" style="width:100%;">
+		<h2>Upload assets</h2>
+		<form action="/upload" method="post" enctype="multipart/form-data">
+			<label>Any file</label>
+			<input type="file" name="file" required>
+			<div class="row" style="margin-top:14px;">
+				<button type="submit">Upload</button>
+			</div>
+		</form>
+	</div>
+</div>
+{% endblock %}
+

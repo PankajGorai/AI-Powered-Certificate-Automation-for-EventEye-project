@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>EventEye Certificates</title>
+	<link rel="stylesheet" href="/static/css/css/dashboard.css">
+</head>
+<body>
+	<header>
+		<h1>EventEye Certificates</h1>
+		<nav>
+			<a href="/">Generate</a>
+			<a href="/review">Review</a>
+		</nav>
+	</header>
+	<main>
+		<div class="grid">
+			<div class="card span-8">
+				{% block content %}{% endblock %}
+			</div>
+			<div class="card span-4">
+				<h2>Recent Certificates</h2>
+				<p class="muted">Latest generated items</p>
+				<ul class="cert-list">
+					{% if records is defined and records %}
+						{% for r in records %}
+						<li>
+							<span>{{ r["name"] }}</span>
+							<a href="/{{ r["file_path"] }}" target="_blank">Download</a>
+						</li>
+						{% endfor %}
+					{% else %}
+						<li><span class="muted">No certificates yet.</span></li>
+					{% endif %}
+				</ul>
+			</div>
+		</div>
+	</main>
+</body>
+</html>
+

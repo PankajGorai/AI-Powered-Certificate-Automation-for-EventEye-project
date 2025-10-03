@@ -1,0 +1,17 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Verify Certificate</title></head>
+<body>
+{% if valid %}
+<h2>Certificate is valid</h2>
+<p>Name: {{ record["name"] }}</p>
+<p>Event: {{ record["event_name"] }}</p>
+<p>Date: {{ record["date"] }}</p>
+<p>Organizer: {{ record["organizer"] }}</p>
+<p>File: <a href="/{{ record["file_path"] }}" target="_blank">View certificate</a></p>
+{% else %}
+<h2>Certificate not found</h2>
+{% endif %}
+</body>
+</html>
+
